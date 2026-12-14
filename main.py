@@ -15,11 +15,21 @@ CALL = (
 )
 
 
+def validate(call: str) -> str:
+    """Return the call if it fits the gate: one line, 1-160 chars."""
+    text = call.strip()
+    if not text or "\n" in text or len(text) > 160:
+        raise ValueError(f"call must be one line of 1-160 chars, got {len(text)}")
+    if "$" not in text:
+        raise ValueError("call must name an exact dollar figure")
+    return text
+
+
 def main() -> None:
-    assert 1 <= len(CALL) <= 160, len(CALL)
+    text = validate(CALL)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(CALL + "\n")
+        fh.write(text + "\n")
 
 
 if __name__ == "__main__":
